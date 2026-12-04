@@ -17,12 +17,12 @@ button{width:100%;margin-top:12px;font:inherit;font-size:15px;font-weight:700;pa
 .sp{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;border:6px solid #DBEAFE;border-top-color:#2563EB;border-right-color:#7C3AED;animation:r .9s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
 .box b{display:block;font-size:17px;color:#1E3A8A}.box small{display:block;color:#64748B;margin-top:6px;font-size:13px}.box .trk{margin-top:14px}
 </style></head><body>
-<form class="card" id="f"><span class="ver">v12（2026/12/04）</span><h1>CVS 雲泡罐二位陳列｜獎勵核銷追蹤</h1><p class="s">請輸入密碼檢視（英文大小寫皆可）</p>
+<form class="card" id="f"><span class="ver">v13（2026/12/04）</span><h1>CVS 雲泡罐二位陳列｜獎勵核銷追蹤</h1><p class="s">請輸入密碼檢視（英文大小寫皆可）</p>
 <input id="pw" type="password" autocomplete="current-password" placeholder="密碼" autofocus><button id="go" type="submit">進入</button><div class="err" id="err"></div>
 <div class="dl"><div class="t"><span id="dlt">資料下載中…</span><span id="dlp">0%</span></div><div class="trk" id="dlk"><b id="dlb"></b></div></div></form>
 <div id="ov"><div class="box"><div class="sp"></div><b id="ovt">開啟中…</b><small id="ovs">資料下載中，請稍候</small><div class="trk" id="ovk"><b id="ovb"></b></div></div></div>
 <script>
-(()=>{const S="trBOu6hofeiHWxdLm0OgKQ==",V="jI3pNzSq3TSwZzYb",IT=250000,DF="data-v12.bin",TOT=26057550;
+(()=>{const S="Wa4h14xiIwpHPmqmaEDoxQ==",V="T2uHQ6Ug4JGdAyJI",IT=250000,DF="data-v13.bin",TOT=14230299;
 const $=i=>document.getElementById(i),u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),mb=n=>(n/1048576).toFixed(1);
 let buf=null,dlErr=null,want=null,pct=0;
 function prog(n){pct=Math.min(100,Math.round(n/TOT*100));$('dlp').textContent=pct+'%';$('dlb').style.width=pct+'%';$('ovb').style.width=pct+'%';
@@ -40,7 +40,7 @@ async function dec(pw){ov(true,'開啟中…','解密資料中，請稍候');$('
   const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(S),iterations:IT,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(V)},k,buf);
   ov(true,'開啟中…','即將完成，正在顯示畫面');await new Promise(r=>setTimeout(r,30));
-  const h=new TextDecoder().decode(pt);try{sessionStorage.setItem('cvsyp_pw',pw)}catch(_){}
+  const a=new Uint8Array(pt),n=new DataView(pt).getUint32(0,true);window.__CVSBIN=a.subarray(4+n);const h=new TextDecoder().decode(a.subarray(4,4+n));try{sessionStorage.setItem('cvsyp_pw',pw)}catch(_){}
   document.open();document.write(h);document.close()}
  catch(e){$('ovk').classList.remove('ind');try{sessionStorage.removeItem('cvsyp_pw')}catch(_){}fail('密碼錯誤，請再試一次')}}
 function start(pw){$('err').textContent='';$('go').disabled=true;want=pw;
